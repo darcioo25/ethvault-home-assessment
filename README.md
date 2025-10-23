@@ -40,6 +40,56 @@ The platform is built on four main smart contracts:
 
 3. Open [http://localhost:3000] in your browser.
 
+### Environment Configuration 
+To run the backend and API correctly, you need to set up environment variables. 
+1. Download the .env file from the original Bitbucket repository.
+2. Place it in the backend directory.
+3. Add the following lines at the end of the file:
+```env
+   # Blockchain configuration
+   RPC_URL=https://ethereum-holesky-rpc.publicnode.com
+   CONTRACT_ADDRESS=0x520d7dAB4A5bCE6ceA323470dbffCea14b78253a
+```
+
+## dariuszApitest 
+### Endpoint 
+**GET** /api/dariuszApitest 
+
+### Description 
+Fetches information from an ERC-20 smart contract deployed on the Ethereum Holesky testnet. The API connects via ethers.js using the RPC and contract address defined in .env (or environment variables).
+
+### Functionality 
+When called, the API: 
+1. Connects to the Ethereum Holesky testnet using the RPC URL defined in the environment file.
+2. Interacts with a deployed ERC-20 contract to fetch: - name - symbol - decimals - totalSupply
+3. Formats the total supply using the correct number of decimals.
+4. Returns the data as a JSON response.
+
+### Testing environment 
+The new API was tested inside a Docker container:
+```bash
+
+docker-compose up --build
+```
+Once running, the API will be available at the same endpoint: 
+`http://localhost:4000/api/dariuszApitest` 
+
+### Example Response
+```json
+
+{
+
+  "name": "Deposit ETH Token",
+
+  "symbol": "dETH",
+
+  "decimals": 18,
+
+  "totalSupply": "18.616175"
+
+}
+```
+   
 ## Project Structure
 
 ```
