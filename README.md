@@ -80,11 +80,7 @@ Once running, the API will be available at the same endpoint:
 {
 
   "name": "Deposit ETH Token",
-
   "symbol": "dETH",
-
-  "decimals": 18,
-
   "totalSupply": "18.616175"
 
 }
